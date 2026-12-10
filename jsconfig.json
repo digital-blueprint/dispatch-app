@@ -15,5 +15,5 @@
         "target": "esnext"
     },
     "include": ["src/**/*"],
-    "exclude": ["node_modules", "dist", "vendor"]
+    "exclude": ["node_modules", "dist", "build", "vendor"]
 }

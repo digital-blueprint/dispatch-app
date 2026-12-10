@@ -25,13 +25,13 @@ git submodule update --init
 # install dependencies
 npm install
 
-# constantly build dist/bundle.js and run a local web-server on port 8001
+# rebuild into build/watch/ and run a local web server on port 8001
 npm run watch
 
-# constantly build dist/bundle.js and run a local web-server on port 8001 using a custom assets directory assets_custom/
+# rebuild into build/watch-custom/ and serve the app using custom assets
 npm run watch-custom
 
-# run tests
+# build and run tests from build/test/
 npm test
 ```
 

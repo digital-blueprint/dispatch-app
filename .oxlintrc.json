@@ -13,7 +13,7 @@
         "browser": true,
         "mocha": true
     },
-    "ignorePatterns": ["dist/", "vendor/**", "src/micromodal.es.js"],
+    "ignorePatterns": ["dist/", "/build/", "vendor/**", "src/micromodal.es.js"],
     "rules": {
         "no-unused-vars": [
             "error",
