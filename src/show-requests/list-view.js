@@ -484,7 +484,7 @@ export class ShowRequestsListView extends ScopedElementsMixin(LitElement) {
                                 ?disabled="${c.loading}"
                                 @click="${() => {}}"
                                 title="TODO"
-                                icon-name="iconoir_settings"></dbp-icon-button>
+                                icon-name="settings"></dbp-icon-button>
                         </div>
                         <div
                             class="edit-selection-buttons ${classMap({
