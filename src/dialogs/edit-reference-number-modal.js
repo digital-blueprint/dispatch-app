@@ -126,7 +126,7 @@ export class DispatchEditReferenceNumberModal extends ScopedElementsMixin(DBPLit
                         ${i18n.t('show-requests.edit-recipient-dialog-button-cancel')}
                     </button>
                     <button class="button select-button is-primary" @click="${this._onConfirm}">
-                        <dbp-icon name="checkmark" aria-hidden="true"></dbp-icon>
+                        <dbp-icon name="save" aria-hidden="true"></dbp-icon>
                         ${i18n.t('show-requests.edit-reference-number-dialog-button-ok')}
                     </button>
                 </menu>

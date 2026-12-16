@@ -481,7 +481,7 @@ export class DispatchAddRecipientModal extends ScopedElementsMixin(DBPLitElement
                         ${i18n.t('show-requests.reset-select-button-text')}
                     </button>
                     <button class="button select-button is-primary" @click="${this._onConfirm}">
-                        <dbp-icon name="checkmark" aria-hidden="true"></dbp-icon>
+                        <dbp-icon name="save" aria-hidden="true"></dbp-icon>
                         ${i18n.t('show-requests.add-recipient-dialog-button-ok')}
                     </button>
                 </menu>
