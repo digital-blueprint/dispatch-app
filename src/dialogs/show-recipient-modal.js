@@ -365,6 +365,7 @@ export class DispatchShowRecipientModal extends ScopedElementsMixin(DBPLitElemen
         return html`
             <dbp-modal
                 id="modal"
+                sticky-footer
                 modal-id="show-recipient-modal"
                 title="${i18n.t('show-requests.show-recipient-dialog-title')}"
                 style="

@@ -53,6 +53,7 @@ export class DispatchFileViewerModal extends ScopedElementsMixin(DBPLitElement) 
         return html`
             <dbp-modal
                 id="modal"
+                sticky-footer
                 modal-id="file-viewer-modal"
                 title="${i18n.t('show-requests.file-viewer-dialog-title')}"
                 style="

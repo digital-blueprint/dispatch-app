@@ -4,8 +4,11 @@ import {CountrySelect} from '@dbp-toolkit/country-select';
 import DBPLitElement from '@dbp-toolkit/common/dbp-lit-element';
 import * as commonStyles from '@dbp-toolkit/common/styles';
 import {createInstance} from '../i18n.js';
+import {FooterMenuLayoutMixin} from './footer-menu-layout-mixin.js';
 
-export class DispatchEditSenderModal extends ScopedElementsMixin(DBPLitElement) {
+export class DispatchEditSenderModal extends ScopedElementsMixin(
+    FooterMenuLayoutMixin(DBPLitElement),
+) {
     constructor() {
         super();
         this._i18n = createInstance();
@@ -135,10 +138,28 @@ export class DispatchEditSenderModal extends ScopedElementsMixin(DBPLitElement) 
 
             .footer-menu {
                 display: flex;
-                justify-content: space-between;
+                flex-wrap: wrap;
+                justify-content: flex-start;
                 gap: 5px;
-                margin: 1em 0 0 0;
+                margin: 0;
                 padding: 0;
+                padding-top: 1em;
+            }
+
+            .footer-menu .button {
+                box-sizing: border-box;
+                max-width: 100%;
+                min-width: 0;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .footer-menu--wrapped .button {
+                flex-grow: 1;
+            }
+
+            .footer-menu .is-primary {
+                margin-left: auto;
             }
         `;
     }
@@ -150,6 +171,7 @@ export class DispatchEditSenderModal extends ScopedElementsMixin(DBPLitElement) 
         return html`
             <dbp-modal
                 id="modal"
+                sticky-footer
                 modal-id="edit-sender-modal"
                 title="${i18n.t('show-requests.edit-sender-dialog-title')}"
                 style="
