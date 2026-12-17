@@ -197,8 +197,10 @@ export class DispatchAddRecipientModal extends ScopedElementsMixin(
             ${commonStyles.getButtonCSS()}
 
             .content-container {
+                container-type: inline-size;
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                padding-right: 8px;
             }
 
             .content-container h4 {
@@ -293,9 +295,10 @@ export class DispatchAddRecipientModal extends ScopedElementsMixin(
                 margin-left: auto;
             }
 
-            @container (max-width: 490px) {
-                .content-container {
-                    grid-template-columns: minmax(0, 1fr);
+            @container (max-width: 650px) {
+                .content-left,
+                .content-right {
+                    grid-column: 1 / -1;
                 }
 
                 .content-right {
