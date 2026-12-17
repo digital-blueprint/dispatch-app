@@ -5,8 +5,11 @@ import DBPLitElement from '@dbp-toolkit/common/dbp-lit-element';
 import * as commonStyles from '@dbp-toolkit/common/styles';
 import {PersonResourceSelect} from '../person-resource-select.js';
 import {createInstance} from '../i18n.js';
+import {FooterMenuLayoutMixin} from './footer-menu-layout-mixin.js';
 
-export class DispatchAddRecipientModal extends ScopedElementsMixin(DBPLitElement) {
+export class DispatchAddRecipientModal extends ScopedElementsMixin(
+    FooterMenuLayoutMixin(DBPLitElement),
+) {
     constructor() {
         super();
         this._i18n = createInstance();
@@ -267,10 +270,27 @@ export class DispatchAddRecipientModal extends ScopedElementsMixin(DBPLitElement
 
             .footer-menu {
                 display: flex;
-                justify-content: space-between;
+                flex-wrap: wrap;
+                justify-content: flex-start;
                 gap: 5px;
-                margin: 1em 0 0 0;
                 padding: 0;
+                padding-bottom: 10px;
+            }
+
+            .footer-menu .button {
+                box-sizing: border-box;
+                max-width: 100%;
+                min-width: 0;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .footer-menu--wrapped .button {
+                flex-grow: 1;
+            }
+
+            .footer-menu .is-primary {
+                margin-left: auto;
             }
 
             @container (max-width: 490px) {
@@ -310,13 +330,12 @@ export class DispatchAddRecipientModal extends ScopedElementsMixin(DBPLitElement
         return html`
             <dbp-modal
                 id="modal"
+                sticky-footer
                 modal-id="add-recipient-modal"
                 title="${i18n.t('show-requests.add-recipient-dialog-title')}"
                 style="
                     --dbp-modal-min-width: 320px;
                     --dbp-modal-max-width: 736px;
-                    --dbp-modal-min-height: fit-content;
-                    --dbp-modal-content-overflow-y: unset;
                     --dbp-modal-overflow: visible;
                 "
                 lang="${this.lang}">
